@@ -1,0 +1,44 @@
+:root{--bg:#f4f6f3;--card:#fff;--ink:#14241f;--muted:#56655f;--line:#d8dfda;--accent:#1f6f5c;--warm:#a4470f;--soft:#e2efe9;scroll-behavior:smooth;scroll-padding-top:1rem}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1512;--card:#17211d;--ink:#e9efec;--muted:#a2b2ab;--line:#2b3b34;--accent:#6fd0b4;--warm:#f0a56f;--soft:#1f342d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 "Segoe UI",system-ui,sans-serif}
+.wrap{width:min(100% - 2rem,62rem);margin-inline:auto}
+a{color:var(--accent)}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;min-height:4rem}
+.brand{color:var(--ink);text-decoration:none;font-size:1.1rem}.brand b{color:var(--accent)}
+nav{display:flex;gap:.3rem}
+nav a{padding:.4rem .8rem;border-radius:.4rem;text-decoration:none;color:var(--muted)}
+nav a[aria-current]{background:var(--soft);color:var(--ink)}
+h1{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.15;margin:2.5rem 0 .5rem}
+h2{margin:2rem 0 .6rem;font-size:1.3rem}
+.lead{color:var(--muted);font-size:1.1rem;margin-top:0}
+.button{display:inline-flex;align-items:center;gap:.6rem;padding:.75rem 1.1rem;margin:.35rem 0 1.2rem;border-radius:.55rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;box-shadow:0 4px 12px #14241f1a;transition:transform .15s,box-shadow .15s}.button:hover{transform:translateY(-2px);box-shadow:0 7px 16px #14241f26}.button:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
+.estimator{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1.5rem;background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1.5rem}
+fieldset{border:0;padding:0;margin:0 0 1.2rem;min-width:0}
+legend{font-weight:600;margin-bottom:.5rem}
+.choices{display:flex;flex-wrap:wrap;gap:.45rem;position:relative}
+.choices input{position:absolute;opacity:0;width:1px;height:1px}
+.choices label{padding:.5rem .85rem;border:1px solid var(--line);border-radius:.5rem;cursor:pointer}
+.choices label:hover{border-color:var(--accent);background:var(--soft)}
+.choices input:checked+label{background:var(--accent);border-color:var(--accent);color:var(--card)}
+.choices input:focus-visible+label{outline:3px solid var(--warm);outline-offset:2px}
+.output{background:var(--soft);border-radius:.8rem;padding:1.2rem}
+.output h2{margin:0}
+.result,.nosupport{display:none}
+@supports not selector(:has(a)){.nosupport{display:block}}
+.price{font-size:clamp(2.2rem,6vw,3.2rem);font-weight:700;margin:.3rem 0;color:var(--accent)}
+.few{color:var(--warm);font-weight:600}.many,.small{color:var(--muted);font-size:.9rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:1rem;margin:1.5rem 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:.8rem;padding:1rem}
+.stat b{display:block;font-size:1.6rem}.stat span{color:var(--muted);font-size:.9rem}
+figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:.8rem;padding:.8rem}
+figure img{display:block;width:100%;height:auto}
+.scroll{overflow-x:auto}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:.8rem;padding:1rem 1.25rem;margin:1rem 0 1.5rem}.panel h2{margin-top:1rem}.panel h2:first-child{margin-top:0}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:.92rem}
+th,td{padding:.6rem .8rem;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child{text-align:left;white-space:normal;min-width:13rem}
+footer{border-top:1px solid var(--line);margin-top:3rem;padding:1.5rem 0;color:var(--muted);font-size:.85rem}footer p{margin-top:0}footer nav{display:flex;flex-wrap:wrap;gap:.2rem .8rem}footer nav a{padding:.15rem 0;font-size:.85rem}
+@media (prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.button{transition:none}}
+@media (max-width:46rem){.wrap{width:min(100% - 1.25rem,62rem)}.bar{align-items:flex-start;padding:.6rem 0}nav{flex-wrap:wrap}nav a{padding:.35rem .55rem}.estimator{grid-template-columns:minmax(0,1fr);padding:1rem}.output{scroll-margin-top:1rem}.choices label{padding:.55rem .7rem}}
