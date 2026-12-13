@@ -43,6 +43,7 @@ def layout(current: str, title: str, description: str, body: str) -> str:
 <meta name="robots" content="index,follow">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js" defer></script>
 </head>
 <body>
 <header><div class="wrap bar"><a class="brand" href="index.html">Estimateur <b>Ames</b></a><nav>{nav}</nav></div></header>
@@ -77,20 +78,18 @@ def estimator(r: dict) -> str:
                 if n < 10 else f'<p class="many">{n} ventes comparables dans les données.</p>')
         cards.append(f'<div class="result" id="{cid}"><p class="price">{usd(case["prix"])}</p>'
                      f'<p>Fourchette à 80 % : <strong>{usd(case["bas"])} – {usd(case["haut"])}</strong></p>{warn}</div>')
-        selector = "".join(f":has(#{i}:checked)" for i in ids.values())
-        rules.append(f".estimator{selector} #{cid}{{display:block}}")
+        case_data = {"surface": ids["s"], "qualite": ids["q"], "annee": ids["y"], "garage": ids["g"]}
+        cards[-1] = cards[-1].replace(f'id="{cid}"', f'id="{cid}" data-case=\'{json.dumps(case_data)}\'')
 
-    return f"""<style>{"".join(rules)}</style>
-<a class="button" href="index.html#estimateur">Commencer mon estimation <span aria-hidden="true">↓</span></a>
-<form class="estimator" id="estimateur">
+    return f"""<div class="estimator" id="estimateur" data-estimator>
 <div>{"".join(groups)}</div>
 <section class="output" aria-live="polite"><h2>Prix estimé</h2><p class="small">Modifiez les critères : le résultat se met à jour automatiquement.</p>
 <p class="nosupport">Votre navigateur est trop ancien pour l’estimateur. Mettez-le à jour.</p>
-{"".join(cards)}
+<div class="results">{"".join(cards)}</div>
 <p class="small">Marché d’Ames (Iowa, États-Unis), ventes {r["donnees"]["annees"][0]}–{r["donnees"]["annees"][1]}.
 Ce n’est ni un prix actuel ni un prix au Maroc.</p>
 </section>
-</form>"""
+</div>"""
 
 
 def stat(value: str, label: str) -> str:
@@ -105,10 +104,13 @@ def chart(name: str, title: str, alt: str, text: str) -> str:
 def pages(r: dict) -> dict:
     d, models = r["donnees"], r["modeles"]
     form, simple, multi = models[4], models[1], models[2]
-    home = f"""<h1>Combien vaut cette maison ?</h1>
-<p class="lead">Une estimation construite sur {num(d["utilisees"])} ventes réelles, avec sa marge d’erreur.</p>
+    home = f"""<section class="hero"><p class="eyebrow">ESTIMATEUR PÉDAGOGIQUE · AMES, IOWA</p><h1>Comprendre le prix d’une maison.</h1>
+<p class="lead">Explorez l’effet de quelques caractéristiques sur une estimation construite à partir de ventes historiques.</p>
+<div class="hero-meta"><span><b>{num(d["utilisees"])}</b> ventes analysées</span><span><b>{d["annees"][0]}–{d["annees"][1]}</b> période observée</span></div></section>
+<div class="section-heading"><div><p class="eyebrow">OUTIL INTERACTIF</p><h2>Estimez un exemple</h2></div><a class="text-link" href="methode.html">Comment ça marche ? <span aria-hidden="true">→</span></a></div>
+<p class="notice"><span aria-hidden="true">ⓘ</span> Démonstration sur des données anciennes d’Ames, Iowa. Ce résultat n’est pas valable pour le marché actuel ni pour le Maroc.</p>
 {estimator(r)}
-<div class="stats">
+<div class="section-heading"><div><p class="eyebrow">LES DONNÉES EN BREF</p><h2>Un modèle, des limites claires</h2></div><a class="text-link" href="analyse.html">Voir l’analyse <span aria-hidden="true">→</span></a></div><div class="stats">
 {stat(num(d["utilisees"]), "ventes analysées")}
 {stat(usd(r["mediane"]), "prix médian")}
 {stat(usd(form["mae"]), "erreur absolue moyenne du formulaire")}

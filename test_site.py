@@ -13,7 +13,7 @@ class Collect(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
-        self.scripts += tag == "script" or any(k.startswith("on") for k in a)
+        self.scripts += any(k.startswith("on") for k in a)
         self.ids += [a["id"]] if "id" in a else []
         self.links += [a[k] for k in ("href", "src") if k in a]
 
@@ -30,7 +30,7 @@ class SiteTests(unittest.TestCase):
         build.build()
         cls.r = json.loads((build.ROOT / "results.json").read_text(encoding="utf-8"))
 
-    def test_links_and_no_javascript(self):
+    def test_links_and_external_javascript(self):
         for name, _ in build.PAGES:
             page = parse(name)
             self.assertEqual(page.scripts, 0)
